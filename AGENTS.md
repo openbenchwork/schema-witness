@@ -5,6 +5,16 @@
 Model-free, CPU-only verification and fuzzing for structured output in LLM inference engines.
 Public open-source project under the `openbenchwork` GitHub org. License: Apache-2.0.
 
+## Goal tracking
+
+- Read [`GOAL.md`](GOAL.md) and [`STATUS.md`](STATUS.md) before autonomous work.
+- Track every goal in [`docs/goals/LOG.md`](docs/goals/LOG.md); see
+  [`docs/goals/README.md`](docs/goals/README.md) for the rules.
+- One active goal at a time. Goals are finite: Definition of Done, constraints, hard stop.
+- Do not weaken acceptance criteria or tests to declare a goal done.
+- At completion/block: update `STATUS.md`, the ledger row, and `GOAL.md` status. Write
+  `BLOCKED.md` if blocked.
+
 ## Core constraints
 
 - **No model weights, no local inference models, no paid APIs** for building or testing.

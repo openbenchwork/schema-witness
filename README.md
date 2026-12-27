@@ -9,6 +9,9 @@ accepts an output that violates the schema.
 
 > **Status: pre-alpha / Week 0 feasibility spike.** APIs, CLI flags, and report formats will
 > change. No engine bug is claimed yet; we are proving the model-free testing mechanism first.
+>
+> **Active goal:** [`GOAL.md`](GOAL.md) (`2026-12-27-v0.1.0`) · **Current state:**
+> [`STATUS.md`](STATUS.md) · **Goal ledger:** [`docs/goals/LOG.md`](docs/goals/LOG.md)
 
 ## Why
 
