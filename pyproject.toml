@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schema-witness"
+version = "0.0.1"
+description = "Model-free structured-output verification for LLM inference engines"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<4"
+authors = [{ name = "Moy Yuan" }]
+keywords = ["llm", "structured-output", "constrained-decoding", "json-schema", "testing", "fuzzing"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+xgrammar = [
+    "xgrammar>=0.2.9,<0.3",
+    "torch>=1.10",
+]
+
+[project.scripts]
+schema-witness = "schema_witness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "network: test downloads a tokenizer from Hugging Face",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
