@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "running",
+        "done",
+        "failed"
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    }
+  },
+  "required": [
+    "job_id",
+    "name",
+    "status",
+    "priority",
+    "attempts"
+  ],
+  "additionalProperties": false,
+  "title": "Job API schema v10",
+  "$id": "urn:schema-witness:corpus:100_job_10.json"
+}

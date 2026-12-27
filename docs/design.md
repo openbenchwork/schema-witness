@@ -29,9 +29,10 @@ violation is enough to refute the claim.
 | `witness` | yes | no | Counterexample to the enforcement claim |
 | `valid_rejected` | no | yes | Valid output rejected/incomplete — also a defect candidate |
 | `invalid_rejected` | no | no | Expected rejection of invalid output |
+| `unsupported` | any | any | Known engine approximation/ignored feature — reported separately, never a witness |
 
-Unsupported schema features are handled before these statuses and must be reported separately,
-not as engine bugs.
+Implemented engines: XGrammar and llguidance. Unsupported schema features are reported in
+`unsupported_reasons` and must not be counted as engine bugs.
 
 ## Model-free path
 

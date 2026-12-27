@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ]
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10
+    },
+    "assignee": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "resolved": {
+      "type": "boolean"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "ticket_id",
+    "title",
+    "priority",
+    "labels",
+    "assignee"
+  ],
+  "additionalProperties": false,
+  "title": "Ticket API schema v9",
+  "$id": "urn:schema-witness:corpus:049_ticket_9.json"
+}

@@ -54,3 +54,7 @@ not merely at final parsing. A separate `oneOf` schema compiled and accepted bot
 **Next gate:** build a deterministic candidate generator (schema boundaries/mutations/token
 boundaries) and see whether it produces real reproducible witness candidates on current
 engines. Prior-art search must be completed before any public novelty claim.
+
+**Update 2026-12-27:** generator, minimizer, seeded harness, 100-schema corpus,
+llguidance adapter, and prior-art search are complete; see `reports/findings.md` and
+`docs/prior-art.md`. Prior art directly overlaps; do not claim novelty.

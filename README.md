@@ -1,74 +1,56 @@
 # schema-witness
 
-**Find concrete counterexamples to structured-output guarantees in LLM inference engines.**
+**Model-free, CPU-only structured-output verification and fuzzing for LLM inference engines.**
 
-`schema-witness` is a model-free, CPU-only verifier and fuzzer for constrained decoding. It
-compiles a JSON Schema with the real grammar engine, walks the engine's permitted token masks,
-validates the resulting text independently, and reports a replayable witness when the engine
-accepts an output that violates the schema.
+`schema-witness` compiles a JSON Schema with the real grammar engine, checks token-level
+acceptance and independent JSON Schema validation, generates deterministic valid/near-miss
+candidates, and minimizes failures into replayable token witnesses.
 
-> **Status: pre-alpha / Week 0 feasibility spike.** APIs, CLI flags, and report formats will
-> change. No engine bug is claimed yet; we are proving the model-free testing mechanism first.
+> **Status: v0.1.0 release candidate (not published).** See [`RELEASE_NOTES.md`](RELEASE_NOTES.md),
+> [`STATUS.md`](STATUS.md), and [`GOAL.md`](GOAL.md). Apache-2.0.
 >
-> **Active goal:** [`GOAL.md`](GOAL.md) (`2026-12-27-v0.1.0`) · **Current state:**
-> [`STATUS.md`](STATUS.md) · **Goal ledger:** [`docs/goals/LOG.md`](docs/goals/LOG.md)
+> **Prior art:** this category is not novel. [`alk0x1/maskcheck`](https://github.com/alk0x1/maskcheck)
+> and [`Flotrpy/sieve-df`](https://github.com/Flotrpy/sieve-df) cover much of the same
+> soundness/completeness/differential-fuzzing space (plus `Dera219/grammar-conformance`).
+> See [`docs/prior-art.md`](docs/prior-art.md); do not claim novelty.
 
-## Why
+## What works
 
-Structured output is now infrastructure: agents depend on valid tool arguments, JSON records,
-and constrained enums. But the guarantee belongs to the grammar engine, not to the model. A
-schema can be partially ignored, compiled differently across releases, or break at token
-boundaries. When that happens, it looks like "the model is bad at tools."
-
-A model-level benchmark cannot tell you whether the decoder enforced the schema. A token-level
-counterexample can:
-
-- **It is deterministic** — no model weights, no sampling randomness.
-- **It is minimal** — schema, engine version, tokenizer, token path, and validation error.
-- **It is replayable** — anyone can reproduce it on CPU.
-- **It is a bug report and a regression test at once.**
-
-Passing tests increase confidence; a single accepted invalid sequence disproves the guarantee.
-We keep those claims separate and conservative.
-
-## Current capability
-
-This initial commit implements the feasibility path:
-
-- compile a JSON Schema with XGrammar (CPU);
-- check whether a candidate text is accepted by the real token mask/matcher;
-- independently validate the decoded text with `jsonschema`;
-- classify the result as `pass`, `witness`, `valid_rejected`, or `invalid_rejected`;
-- print the failing token index/id when the engine rejects a sequence.
-
-It does **not** yet generate and minimize counterexamples automatically. That is the next
-milestone.
+- **Engines:** XGrammar and llguidance, both CPU-only, no model weights.
+- **Checks:** `pass`, `witness` (engine accepts invalid output), `valid_rejected`,
+  `invalid_rejected`, and `unsupported` (known engine approximation/limitation).
+- **Generator:** deterministic valid values and near-misses for type, required,
+  additionalProperties, enum, const, numeric bounds, array bounds/items, string
+  length/pattern, nested objects, and whitespace/token-boundary variants.
+- **Minimizer:** delta-debugging over token IDs to a smaller replayable witness.
+- **Seeded benchmark:** 20 deliberately weakened-schema defects; 20/20 detected on both
+  XGrammar and llguidance in the current pinned release.
+- **Public corpus:** 100 deterministic API-shaped schemas in [`corpus/`](corpus/).
+- **Witness search:** [`scripts/run_witness_search.py`](scripts/run_witness_search.py)
+  runs the corpus through real engines and records findings.
+- **Reports:** [`reports/findings.md`](reports/findings.md) and
+  [`reports/witness_search.json`](reports/witness_search.json).
 
 ## Install and try
 
 Requires Python 3.12 (managed by `uv`).
 
 ```bash
-uv sync --extra dev --extra xgrammar
+uv sync --extra dev --extra xgrammar --extra llguidance
+
+# Check one candidate:
 uv run schema-witness check examples/quantity.schema.json \
   --candidate '{"quantity": 1}'
+
+# Search generated candidates for a witness:
+uv run schema-witness find examples/quantity.schema.json --engine xgrammar
+
+# Run the 20-case seeded-defect benchmark:
+uv run schema-witness seeded --engine xgrammar
+uv run schema-witness seeded --engine llguidance
 ```
 
-Try an invalid candidate:
-
-```bash
-uv run schema-witness check examples/quantity.schema.json \
-  --candidate '{"quantity": 0}'
-```
-
-Or check several candidates from a file:
-
-```bash
-uv run schema-witness check examples/quantity.schema.json \
-  --candidate-file examples/candidates.txt
-```
-
-The first run downloads the small `gpt2` tokenizer (not model weights) unless it is cached.
+The first run downloads the small `gpt2` tokenizer (not model weights) unless cached.
 
 ## Status model
 
@@ -76,27 +58,20 @@ The first run downloads the small `gpt2` tokenizer (not model weights) unless it
 |---|---|
 | `pass` | Engine accepts the output; JSON validates against the schema |
 | `witness` | Engine accepts the output; JSON is invalid or violates the schema |
-| `valid_rejected` | JSON validates against the schema, but engine rejects or leaves it incomplete |
-| `invalid_rejected` | Invalid output rejected by the engine — the expected behavior |
+| `valid_rejected` | JSON validates, but engine rejects or leaves it incomplete |
+| `invalid_rejected` | Invalid output rejected by the engine — expected behavior |
+| `unsupported` | Known engine approximation/ignored feature; **not** counted as a bug |
 
-We keep **unsupported schema features** distinct from **incorrect enforcement** in later
-milestones; do not report an unsupported feature as an engine bug.
+Unsupported features are kept separate from bugs. Passing finite tests is not a proof of
+correctness; one replayable witness disproves an enforcement claim.
 
 ## Principles
 
 - **Model-free:** no model weights, no inference server, no paid APIs.
 - **CPU-only:** usable on edge machines, CI runners, and laptops.
-- **Deterministic:** fixed tokenizer, schema, engine version, and seeds.
-- **Human-reviewed reports:** the agent must never auto-file upstream issues or PRs.
-- **Finite evidence, not proof:** a passing suite is not a proof of correctness.
-
-## Scope
-
-Initial engines: **XGrammar** on CPU. Planned adapters: `llguidance`, `outlines`, and
-`llama.cpp` grammars.
-
-Not in scope: model-quality scores, hosted API behavior, prompt tuning, and automatic
-publication.
+- **Deterministic:** fixed tokenizer, schema, engine version, seeds, token IDs.
+- **Human-reviewed reports:** never auto-file upstream issues or PRs.
+- **Finite evidence, not proof.**
 
 ## Development
 
@@ -105,13 +80,13 @@ uv sync --extra dev
 uv run ruff check .
 uv run pytest -q
 
-# Engine tests (optional; downloads gpt2 tokenizer):
-uv sync --extra dev --extra xgrammar
+# Full engine tests + seeded benchmark (downloads gpt2 tokenizer):
+uv sync --extra dev --extra xgrammar --extra llguidance
 uv run pytest -q
 ```
 
-See [`docs/design.md`](docs/design.md), [`docs/prior-art.md`](docs/prior-art.md), and
-[`docs/week0-spike.md`](docs/week0-spike.md).
+See [`docs/design.md`](docs/design.md), [`docs/prior-art.md`](docs/prior-art.md),
+[`docs/week0-spike.md`](docs/week0-spike.md), and [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
 ## License
 

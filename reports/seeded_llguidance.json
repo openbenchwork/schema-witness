@@ -1,0 +1,228 @@
+{
+  "total": 20,
+  "detected": 20,
+  "threshold": 19,
+  "passed": true,
+  "results": [
+    {
+      "id": "minimum",
+      "description": "minimum ignored",
+      "detected": true,
+      "candidate": "{\"value\":0}",
+      "label": "mutate:value:below_minimum",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":0}",
+      "error": null
+    },
+    {
+      "id": "maximum",
+      "description": "maximum ignored",
+      "detected": true,
+      "candidate": "{\"value\":11}",
+      "label": "mutate:value:above_maximum",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":11}",
+      "error": null
+    },
+    {
+      "id": "enum",
+      "description": "enum ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"__not_in_enum__\"}",
+      "label": "mutate:value:enum",
+      "token_count": 11,
+      "minimized_token_count": 4,
+      "minimized_candidate": "{\"value\":\"\"}",
+      "error": null
+    },
+    {
+      "id": "const",
+      "description": "const ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"v1_changed\"}",
+      "label": "mutate:value:const",
+      "token_count": 8,
+      "minimized_token_count": 4,
+      "minimized_candidate": "{\"value\":\"\"}",
+      "error": null
+    },
+    {
+      "id": "required",
+      "description": "required ignored",
+      "detected": true,
+      "candidate": "{\"b\":\"a\"}",
+      "label": "missing_required:a",
+      "token_count": 5,
+      "minimized_token_count": 4,
+      "minimized_candidate": "{\"b\":\"\"}",
+      "error": null
+    },
+    {
+      "id": "additional_properties",
+      "description": "additionalProperties:false ignored",
+      "detected": true,
+      "candidate": "{\"value\":0,\"__extra__\":0}",
+      "label": "extra_property",
+      "token_count": 11,
+      "minimized_token_count": 8,
+      "minimized_candidate": "{\"value\":0,\"\":0}",
+      "error": null
+    },
+    {
+      "id": "type",
+      "description": "property type ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"not-a-number\"}",
+      "label": "mutate:value:wrong_type",
+      "token_count": 9,
+      "minimized_token_count": 4,
+      "minimized_candidate": "{\"value\":\"\"}",
+      "error": null
+    },
+    {
+      "id": "nested_minimum",
+      "description": "nested minimum ignored",
+      "detected": true,
+      "candidate": "{\"value\":{\"n\":0,\"code\":1}}",
+      "label": "mutate:value:mutate:n:below_minimum",
+      "token_count": 11,
+      "minimized_token_count": 11,
+      "minimized_candidate": "{\"value\":{\"n\":0,\"code\":1}}",
+      "error": null
+    },
+    {
+      "id": "min_items",
+      "description": "minItems ignored",
+      "detected": true,
+      "candidate": "{\"value\":[\"a\"]}",
+      "label": "mutate:value:below_min_items",
+      "token_count": 6,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":[\"\"]}",
+      "error": null
+    },
+    {
+      "id": "max_items",
+      "description": "maxItems ignored",
+      "detected": true,
+      "candidate": "{\"value\":[\"a\",\"a\",\"a\"]}",
+      "label": "mutate:value:above_max_items",
+      "token_count": 10,
+      "minimized_token_count": 7,
+      "minimized_candidate": "{\"value\":[\"\",\"\",\"\"]}",
+      "error": null
+    },
+    {
+      "id": "min_length",
+      "description": "minLength ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"aaa\"}",
+      "label": "mutate:value:below_min_length",
+      "token_count": 5,
+      "minimized_token_count": 4,
+      "minimized_candidate": "{\"value\":\"\"}",
+      "error": null
+    },
+    {
+      "id": "max_length",
+      "description": "maxLength ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"aaaa\"}",
+      "label": "mutate:value:above_max_length",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":\"aaaa\"}",
+      "error": null
+    },
+    {
+      "id": "exclusive_minimum",
+      "description": "exclusiveMinimum ignored",
+      "detected": true,
+      "candidate": "{\"value\":0}",
+      "label": "mutate:value:exclusive_minimum",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":0}",
+      "error": null
+    },
+    {
+      "id": "exclusive_maximum",
+      "description": "exclusiveMaximum ignored",
+      "detected": true,
+      "candidate": "{\"value\":10}",
+      "label": "mutate:value:exclusive_maximum",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":10}",
+      "error": null
+    },
+    {
+      "id": "pattern",
+      "description": "pattern ignored",
+      "detected": true,
+      "candidate": "{\"value\":\"!!!\"}",
+      "label": "mutate:value:pattern_mismatch",
+      "token_count": 6,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":\"!\"}",
+      "error": null
+    },
+    {
+      "id": "array_item_type",
+      "description": "array item type ignored",
+      "detected": true,
+      "candidate": "{\"value\":[\"not-a-number\"]}",
+      "label": "mutate:value:mutate_item:0:wrong_type",
+      "token_count": 10,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":[\"\"]}",
+      "error": null
+    },
+    {
+      "id": "nested_required",
+      "description": "nested required ignored",
+      "detected": true,
+      "candidate": "{\"value\":{\"code\":0}}",
+      "label": "mutate:value:missing_required:n",
+      "token_count": 7,
+      "minimized_token_count": 7,
+      "minimized_candidate": "{\"value\":{\"code\":0}}",
+      "error": null
+    },
+    {
+      "id": "nested_pattern",
+      "description": "nested pattern ignored",
+      "detected": true,
+      "candidate": "{\"value\":{\"n\":\"!!!\",\"code\":\"abc\"}}",
+      "label": "mutate:value:mutate:n:pattern_mismatch",
+      "token_count": 12,
+      "minimized_token_count": 7,
+      "minimized_candidate": "{\"value\":{\"n\":\"\"}}",
+      "error": null
+    },
+    {
+      "id": "array_item_minimum",
+      "description": "array item minimum ignored",
+      "detected": true,
+      "candidate": "{\"value\":[0]}",
+      "label": "mutate:value:mutate_item:0:below_minimum",
+      "token_count": 5,
+      "minimized_token_count": 5,
+      "minimized_candidate": "{\"value\":[0]}",
+      "error": null
+    },
+    {
+      "id": "nested_type",
+      "description": "nested property type ignored",
+      "detected": true,
+      "candidate": "{\"value\":{\"n\":\"not-a-number\",\"code\":0}}",
+      "label": "mutate:value:mutate:n:wrong_type",
+      "token_count": 15,
+      "minimized_token_count": 10,
+      "minimized_candidate": "{\"value\":{\"n\":\"\",\"code\":0}}",
+      "error": null
+    }
+  ]
+}

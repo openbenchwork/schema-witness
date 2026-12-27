@@ -15,12 +15,14 @@ jobs:
       - run: uv run ruff check .
       - run: uv run pytest -q -m "not network"
 
-  xgrammar:
+  engines:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --extra dev --extra xgrammar
-      - run: uv run pytest -q tests/test_xgrammar_engine.py
+      - run: uv sync --extra dev --extra xgrammar --extra llguidance
+      - run: uv run pytest -q -m network
+      - run: uv run schema-witness seeded --engine xgrammar
+      - run: uv run schema-witness seeded --engine llguidance
 
   # Future: add an explicit CPU-only torch install check and a matrix over engine versions.

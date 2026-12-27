@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": -50,
+      "maximum": 100
+    },
+    "humidity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "battery": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "warn",
+        "error"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    }
+  },
+  "required": [
+    "device_id",
+    "recorded_at",
+    "temperature",
+    "humidity",
+    "battery",
+    "status",
+    "note"
+  ],
+  "additionalProperties": false,
+  "title": "Sensor API schema v1",
+  "$id": "urn:schema-witness:corpus:081_sensor_1.json"
+}

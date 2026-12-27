@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "username": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "minLength": 5,
+      "maxLength": 32
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "email": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 254
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "editor",
+        "viewer"
+      ]
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        "notifications": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "theme"
+      ],
+      "additionalProperties": false
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "required": [
+    "id",
+    "username",
+    "display_name",
+    "email",
+    "role"
+  ],
+  "additionalProperties": false,
+  "title": "User API schema v9",
+  "$id": "urn:schema-witness:corpus:019_user_9.json"
+}

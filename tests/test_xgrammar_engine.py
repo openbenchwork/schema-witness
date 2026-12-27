@@ -76,3 +76,11 @@ def test_oneof_valid_arm_is_accepted(engine, candidate):
     assert result.status == "pass"
     assert result.engine_accepts is True
     assert result.schema_valid is True
+
+
+def test_pattern_with_length_is_classified_unsupported(engine):
+    schema = {"type": "string", "pattern": "^[a-z]+$", "minLength": 3}
+    result = engine.check_text(schema, '"aa"')
+    assert result.status == "unsupported"
+    assert result.witness is False
+    assert result.unsupported_reasons

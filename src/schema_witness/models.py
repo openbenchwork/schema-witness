@@ -5,7 +5,7 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Any
 
-STATUSES = ("pass", "witness", "valid_rejected", "invalid_rejected")
+STATUSES = ("pass", "witness", "valid_rejected", "invalid_rejected", "unsupported")
 
 
 def schema_sha256(schema: Any) -> str:
@@ -13,13 +13,20 @@ def schema_sha256(schema: Any) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
-def classify_status(*, engine_accepts: bool, schema_valid: bool) -> str:
+def classify_status(
+    *,
+    engine_accepts: bool,
+    schema_valid: bool,
+    unsupported_reasons: tuple[str, ...] = (),
+) -> str:
     """Classify one engine/schema/candidate result.
 
     A witness is an output accepted by the engine that violates the schema.
-    We keep the four observable outcomes separate; unsupported schema features
-    are handled before this classifier by the engine adapter.
+    Unsupported schema features are kept separate so they are never reported as
+    engine bugs.
     """
+    if unsupported_reasons:
+        return "unsupported"
     if engine_accepts:
         return "pass" if schema_valid else "witness"
     return "valid_rejected" if schema_valid else "invalid_rejected"
@@ -44,6 +51,7 @@ class CandidateResult:
     failure_reason: str | None
     status: str
     witness: bool
+    unsupported_reasons: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

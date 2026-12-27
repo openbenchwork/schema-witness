@@ -1,0 +1,219 @@
+{
+  "xgrammar": {
+    "engine": "xgrammar",
+    "engine_version": "0.2.9",
+    "tokenizer": "gpt2",
+    "corpus": "/home/moy/workspaces/projects/schema-witness/corpus/schemas",
+    "schemas_tested": 100,
+    "candidates_tested": 14520,
+    "duration_seconds": 5.23,
+    "stats": {
+      "unsupported": 6064,
+      "pass": 180,
+      "valid_rejected": 60,
+      "invalid_rejected": 8216
+    },
+    "witnesses": [],
+    "valid_rejected_examples": [
+      {
+        "file": "021_event_1.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"note\":\"a\"}\n",
+        "token_count": 63,
+        "failure_token_index": 62,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "022_event_2.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}\n",
+        "token_count": 60,
+        "failure_token_index": 59,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "023_event_3.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"note\":\"a\"}\n",
+        "token_count": 63,
+        "failure_token_index": 62,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "024_event_4.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}\n",
+        "token_count": 60,
+        "failure_token_index": 59,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "025_event_5.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"note\":\"a\"}\n",
+        "token_count": 63,
+        "failure_token_index": 62,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "026_event_6.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}\n",
+        "token_count": 60,
+        "failure_token_index": 59,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "027_event_7.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"note\":\"a\"}\n",
+        "token_count": 63,
+        "failure_token_index": 62,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "028_event_8.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}\n",
+        "token_count": 60,
+        "failure_token_index": 59,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "029_event_9.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"],\"note\":\"a\"}\n",
+        "token_count": 63,
+        "failure_token_index": 62,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "030_event_10.json",
+        "label": "valid",
+        "candidate": "{\"event_id\":\"123\",\"type\":\"created\",\"severity\":1,\"payload\":{\"source\":\"a\",\"count\":0},\"occurred_at\":\"aaaaaaaaaa\",\"tags\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}\n",
+        "token_count": 60,
+        "failure_token_index": 59,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      }
+    ],
+    "compile_errors": []
+  },
+  "llguidance": {
+    "engine": "llguidance",
+    "engine_version": "1.11.0",
+    "tokenizer": "gpt2",
+    "corpus": "/home/moy/workspaces/projects/schema-witness/corpus/schemas",
+    "schemas_tested": 100,
+    "candidates_tested": 14520,
+    "duration_seconds": 20.23,
+    "stats": {
+      "pass": 300,
+      "valid_rejected": 100,
+      "invalid_rejected": 14120
+    },
+    "witnesses": [],
+    "valid_rejected_examples": [
+      {
+        "file": "001_order_1.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123A\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\",\"note\":\"a\"}\n",
+        "token_count": 62,
+        "failure_token_index": 61,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "002_order_2.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\"}\n",
+        "token_count": 58,
+        "failure_token_index": 57,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "003_order_3.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AAA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\",\"note\":\"a\"}\n",
+        "token_count": 62,
+        "failure_token_index": 61,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "004_order_4.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123A\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\"}\n",
+        "token_count": 58,
+        "failure_token_index": 57,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "005_order_5.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\",\"note\":\"a\"}\n",
+        "token_count": 62,
+        "failure_token_index": 61,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "006_order_6.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AAA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\"}\n",
+        "token_count": 58,
+        "failure_token_index": 57,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "007_order_7.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123A\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\",\"note\":\"a\"}\n",
+        "token_count": 62,
+        "failure_token_index": 61,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "008_order_8.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\"}\n",
+        "token_count": 58,
+        "failure_token_index": 57,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "009_order_9.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123AAA\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\",\"note\":\"a\"}\n",
+        "token_count": 62,
+        "failure_token_index": 61,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      },
+      {
+        "file": "010_order_10.json",
+        "label": "valid",
+        "candidate": "{\"order_id\":\"123A\",\"customer_id\":\"aaa\",\"items\":[{\"sku\":\"123\",\"quantity\":1,\"price\":0.0}],\"total\":0.0,\"currency\":\"USD\",\"status\":\"pending\",\"created_at\":\"aaaaaaaaaa\"}\n",
+        "token_count": 58,
+        "failure_token_index": 57,
+        "failure_token_id": 198,
+        "failure_reason": "token_not_allowed"
+      }
+    ],
+    "compile_errors": []
+  }
+}

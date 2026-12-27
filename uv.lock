@@ -433,6 +433,39 @@ wheels = [
 ]
 
 [[package]]
+name = "llguidance"
+version = "1.11.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/9d/d8/e14cd32985287fb5ff9670253d31c804816df8f7496959625c9277325f79/llguidance-1.11.0.tar.gz", hash = "sha256:19cf5cdc148b1066f1ef805079b8f14d385d63bcab4cc00a5ed9ab0a029d9d47", size = 1227512, upload-time = "2026-12-17T20:53:44.418Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ef/42/a56816b4eb8907d6ead1aec3ca8a6cc320462ac7ba4abb417ce1b3e9fc0e/llguidance-1.11.0-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:d774efe3606b40df6f5191a80e48bac9dd524b2d2d98127cdd5ca497573fd033", size = 3288986, upload-time = "2026-12-17T20:53:06.018Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/58/c97c46bdc79694ea8f00e8020d48371089b551e521dcbb586fe0d79a0cae/llguidance-1.11.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:d40efcab7f87ca45c018227cb9fc97b6118aa61497c9e05f3c4de0d5228b89d4", size = 3202242, upload-time = "2026-12-17T20:53:07.548Z" },
+    { url = "https://files.pythonhosted.org/packages/41/7a/c2db842bd38c2950e614a9283e586b758ba296c612e4035bcfde26147a61/llguidance-1.11.0-cp314-cp314t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:124ec745a89796719d89546c648a291cc3508b5a23a1a772ee30b92718b641fb", size = 3553268, upload-time = "2026-12-17T20:53:09.079Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/43/2afa162d2cea234e1212cbb18d7c015fabf548a30c32df865b1fe6734c42/llguidance-1.11.0-cp314-cp314t-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:7d7bd3a4705569ed35ae9f03080dbf1e7482072e4d24aeb9f165f5acf8fce5f4", size = 3842902, upload-time = "2026-12-17T20:53:10.592Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/89/1dfdd2d4f03f59281dc725c966a00f8e962bc641c749b35cadaccf89bfb4/llguidance-1.11.0-cp314-cp314t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:fbb2fa51b47d26a1cffc835aa0f41d98931c710eed3f369bfedfb93cc6b82f23", size = 3561720, upload-time = "2026-12-17T20:53:12.572Z" },
+    { url = "https://files.pythonhosted.org/packages/97/6c/7b72d4940cef49c592cb2d9db29b193f6bad408a4ffd9386bbeaaf94ef2a/llguidance-1.11.0-cp314-cp314t-win32.whl", hash = "sha256:2701d58a31323a3680ec015e78d30d35b6bdb53f6b4671081c00e8fe156bb664", size = 2681250, upload-time = "2026-12-17T20:53:14.733Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/16/f10cd7f3c79af9c37e03faf5e3f6534c2cbb657b71f7967b0d5b3781af25/llguidance-1.11.0-cp314-cp314t-win_amd64.whl", hash = "sha256:210598dffdb37ab6a0782421c51e2cc0ff148d1e2be56cbecb33a37ab1c41fe8", size = 2959369, upload-time = "2026-12-17T20:53:16.124Z" },
+    { url = "https://files.pythonhosted.org/packages/19/2b/90a156479da38857d46279fb84daa8166303a53408af5f50b955500da17f/llguidance-1.11.0-cp314-cp314t-win_arm64.whl", hash = "sha256:0df711f39d36422da31daf54a18f2918c2ef843ba53156cb383d9138323f9bdd", size = 2801684, upload-time = "2026-12-17T20:53:17.544Z" },
+    { url = "https://files.pythonhosted.org/packages/72/ac/a5a561fa0edd794c606231c2938461bb0f50c707756304ce555be6831d5b/llguidance-1.11.0-cp315-abi3.abi3t-macosx_10_12_x86_64.whl", hash = "sha256:a60e45fb0cadc63dd279c89b12fe8064a595221f53ed060b48551b75bc953c2a", size = 3310325, upload-time = "2026-12-17T20:53:18.971Z" },
+    { url = "https://files.pythonhosted.org/packages/43/47/cbaff5e1233a3cabbce2ceffaea23970cf9a9a58bbade79f47936a5bfbcc/llguidance-1.11.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl", hash = "sha256:fac6cddc012640ff7c4f5f5fc9c85b743592dd24ebf7049aa1463b85598437f6", size = 3220392, upload-time = "2026-12-17T20:53:20.498Z" },
+    { url = "https://files.pythonhosted.org/packages/69/b1/f583bfd2f3f6f00568f33163b52445abca0a32365b04c76368d4ce3d0ece/llguidance-1.11.0-cp315-abi3.abi3t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:f2e66f4e7978b605bee5fec561efb44097e66c66f1fd5abd3a6c9a4c61f6499d", size = 3570616, upload-time = "2026-12-17T20:53:21.868Z" },
+    { url = "https://files.pythonhosted.org/packages/f5/cf/57de0b8bff26e0b18864ff7349d8061764a89edef5b4f8df8b7e30d959d4/llguidance-1.11.0-cp315-abi3.abi3t-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:40783d8fefb96f8203a02416775dc4b679419dbc715c2b191fd5a08b72d9fd21", size = 3865368, upload-time = "2026-12-17T20:53:23.61Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/44/46813abbeb8854d2a4b1f297dd406527d3b919f33ac987b4e99e53e70f66/llguidance-1.11.0-cp315-abi3.abi3t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:3d53df28d06f505c252ded1471493edefebaf637620b3073e9de4e333b929b83", size = 3579509, upload-time = "2026-12-17T20:53:25.419Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/5f/efde65344c614cb137122859f437b92983782cd9e948f5e5c3348b8f130d/llguidance-1.11.0-cp315-abi3.abi3t-win32.whl", hash = "sha256:1a8a627b3089b29209f8278b85badda4f2ff75ccde3246a6c787c38faa414a63", size = 2705290, upload-time = "2026-12-17T20:53:26.768Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/b5/74ad8e005a5b3c487e949c3541e549cfc32622eaacd77f222a76de87e90f/llguidance-1.11.0-cp315-abi3.abi3t-win_amd64.whl", hash = "sha256:54713b04132a45f5f31dba1bfbfd01e5b94b9173ff5c2253dff80087ed4282d4", size = 2982714, upload-time = "2026-12-17T20:53:28.191Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/6e/061d21de9f5edc4a2fa9d2a41e7cc37220f63f763825d4317f0b0329bb29/llguidance-1.11.0-cp315-abi3.abi3t-win_arm64.whl", hash = "sha256:1bae6f09e168faef9ddae3170f9606324599ec1300f05beab97523f1e4073576", size = 2831649, upload-time = "2026-12-17T20:53:29.613Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/d7/ff04eb0dd4162d999c638cf812b5c7d84682caa3a9f16e52bf5a7d591683/llguidance-1.11.0-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:695bcf83d8571dc47ec69bbe1b0f288aed26f9b5d11daebcfb3e1d491c4a5358", size = 3294280, upload-time = "2026-12-17T20:53:31.291Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/d5/39983ae41ef9eb55b834c2e0eb2db6b8aa9bdaf323924d672cd105479fb4/llguidance-1.11.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:6debd09cfb54460a4022ea188c105677eae1c2a90195d0e0cc206c56e507893f", size = 3211744, upload-time = "2026-12-17T20:53:32.739Z" },
+    { url = "https://files.pythonhosted.org/packages/45/59/98612b5140c9ccc28ffce464aa3ace781ee7bb5e52e21dc83f0be975e85e/llguidance-1.11.0-cp39-abi3-manylinux_2_31_aarch64.whl", hash = "sha256:8127f904dd201f3858b547a6b6ff6abcbe5ca1fb73b3f74134775648d6acb822", size = 2976201, upload-time = "2026-12-17T20:53:34.155Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/3b/ef2420157305cf22a2be44e8fc952f3115ac07cacb3de62679920698679f/llguidance-1.11.0-cp39-abi3-manylinux_2_31_x86_64.whl", hash = "sha256:5e63ba225f9dc950c066a4916f1eed4282abaee708b542e492b34c10b7a29a00", size = 3153254, upload-time = "2026-12-17T20:53:35.641Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/e0/fce9e9d33a83e479ae8716c4ceb2a0881b31536ed7acb7c5d42b912427c1/llguidance-1.11.0-cp39-abi3-manylinux_2_34_i686.whl", hash = "sha256:c3e40bd2ef9404daa3172e4406b3ee5fc3a970ba373ca967d35c63efe555a085", size = 3401494, upload-time = "2026-12-17T20:53:37.061Z" },
+    { url = "https://files.pythonhosted.org/packages/31/0c/ea0dc7c2e7bec2c1998fda223fda48ec14140273910a278415c926e5718d/llguidance-1.11.0-cp39-abi3-manylinux_2_39_riscv64.whl", hash = "sha256:2dee8b81ddea09427230a9bad93ba977de282fbdc6e23c95255443e71002632e", size = 3717967, upload-time = "2026-12-17T20:53:38.534Z" },
+    { url = "https://files.pythonhosted.org/packages/bf/c2/d97e85e72827cfa27ad43d3cab12ead689f0a58798d2d4a58b271d1125bc/llguidance-1.11.0-cp39-abi3-win32.whl", hash = "sha256:ea83151ffeaa410ce6c00073aa3c050938234188eded55c9e56a07adc0f86d2a", size = 2691819, upload-time = "2026-12-17T20:53:40.063Z" },
+    { url = "https://files.pythonhosted.org/packages/59/bb/e59598a872bdd0d2cd5dc6809000ca94b918b70547d13d7330f90ca6c23f/llguidance-1.11.0-cp39-abi3-win_amd64.whl", hash = "sha256:6dad6caad368fac22e43cc6830b82f217f00474a0e3ba3e792deaf34afe65d40", size = 2970950, upload-time = "2026-12-17T20:53:41.571Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/41/cc3f01631beba7a2cd6817553b01f73334e6a73505da3cd4652811f48af0/llguidance-1.11.0-cp39-abi3-win_arm64.whl", hash = "sha256:cbdf3a40245ed5faf6097eb4613860a84a1222cc12fb6e94b544742da1e8748c", size = 2823235, upload-time = "2026-12-17T20:53:43.067Z" },
+]
+
+[[package]]
 name = "markdown-it-py"
 version = "4.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1497,7 +1530,7 @@ wheels = [
 
 [[package]]
 name = "schema-witness"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "jsonschema" },
@@ -1509,6 +1542,10 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+llguidance = [
+    { name = "llguidance" },
+    { name = "transformers" },
+]
 xgrammar = [
     { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
@@ -1519,12 +1556,14 @@ xgrammar = [
 requires-dist = [
     { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6" },
     { name = "jsonschema", specifier = ">=4.20" },
+    { name = "llguidance", marker = "extra == 'llguidance'", specifier = ">=1.11,<2" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
     { name = "torch", marker = "extra == 'xgrammar'", specifier = ">=1.10", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "transformers", marker = "extra == 'llguidance'", specifier = ">=4.38" },
     { name = "xgrammar", marker = "extra == 'xgrammar'", specifier = ">=0.2.9,<0.3" },
 ]
-provides-extras = ["dev", "xgrammar"]
+provides-extras = ["dev", "xgrammar", "llguidance"]
 
 [[package]]
 name = "setuptools"

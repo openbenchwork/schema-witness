@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "payment_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "card",
+        "bank",
+        "wallet"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "authorized",
+        "captured",
+        "refunded"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "processed_at": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 40
+    }
+  },
+  "required": [
+    "payment_id",
+    "amount",
+    "currency",
+    "method",
+    "status"
+  ],
+  "additionalProperties": false,
+  "title": "Payment API schema v6",
+  "$id": "urn:schema-witness:corpus:066_payment_6.json"
+}

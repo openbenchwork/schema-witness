@@ -1,0 +1,505 @@
+{
+  "count": 100,
+  "schemas": [
+    {
+      "file": "001_order_1.json",
+      "category": "order",
+      "title": "Order API schema v1"
+    },
+    {
+      "file": "002_order_2.json",
+      "category": "order",
+      "title": "Order API schema v2"
+    },
+    {
+      "file": "003_order_3.json",
+      "category": "order",
+      "title": "Order API schema v3"
+    },
+    {
+      "file": "004_order_4.json",
+      "category": "order",
+      "title": "Order API schema v4"
+    },
+    {
+      "file": "005_order_5.json",
+      "category": "order",
+      "title": "Order API schema v5"
+    },
+    {
+      "file": "006_order_6.json",
+      "category": "order",
+      "title": "Order API schema v6"
+    },
+    {
+      "file": "007_order_7.json",
+      "category": "order",
+      "title": "Order API schema v7"
+    },
+    {
+      "file": "008_order_8.json",
+      "category": "order",
+      "title": "Order API schema v8"
+    },
+    {
+      "file": "009_order_9.json",
+      "category": "order",
+      "title": "Order API schema v9"
+    },
+    {
+      "file": "010_order_10.json",
+      "category": "order",
+      "title": "Order API schema v10"
+    },
+    {
+      "file": "011_user_1.json",
+      "category": "user",
+      "title": "User API schema v1"
+    },
+    {
+      "file": "012_user_2.json",
+      "category": "user",
+      "title": "User API schema v2"
+    },
+    {
+      "file": "013_user_3.json",
+      "category": "user",
+      "title": "User API schema v3"
+    },
+    {
+      "file": "014_user_4.json",
+      "category": "user",
+      "title": "User API schema v4"
+    },
+    {
+      "file": "015_user_5.json",
+      "category": "user",
+      "title": "User API schema v5"
+    },
+    {
+      "file": "016_user_6.json",
+      "category": "user",
+      "title": "User API schema v6"
+    },
+    {
+      "file": "017_user_7.json",
+      "category": "user",
+      "title": "User API schema v7"
+    },
+    {
+      "file": "018_user_8.json",
+      "category": "user",
+      "title": "User API schema v8"
+    },
+    {
+      "file": "019_user_9.json",
+      "category": "user",
+      "title": "User API schema v9"
+    },
+    {
+      "file": "020_user_10.json",
+      "category": "user",
+      "title": "User API schema v10"
+    },
+    {
+      "file": "021_event_1.json",
+      "category": "event",
+      "title": "Event API schema v1"
+    },
+    {
+      "file": "022_event_2.json",
+      "category": "event",
+      "title": "Event API schema v2"
+    },
+    {
+      "file": "023_event_3.json",
+      "category": "event",
+      "title": "Event API schema v3"
+    },
+    {
+      "file": "024_event_4.json",
+      "category": "event",
+      "title": "Event API schema v4"
+    },
+    {
+      "file": "025_event_5.json",
+      "category": "event",
+      "title": "Event API schema v5"
+    },
+    {
+      "file": "026_event_6.json",
+      "category": "event",
+      "title": "Event API schema v6"
+    },
+    {
+      "file": "027_event_7.json",
+      "category": "event",
+      "title": "Event API schema v7"
+    },
+    {
+      "file": "028_event_8.json",
+      "category": "event",
+      "title": "Event API schema v8"
+    },
+    {
+      "file": "029_event_9.json",
+      "category": "event",
+      "title": "Event API schema v9"
+    },
+    {
+      "file": "030_event_10.json",
+      "category": "event",
+      "title": "Event API schema v10"
+    },
+    {
+      "file": "031_invoice_1.json",
+      "category": "invoice",
+      "title": "Invoice API schema v1"
+    },
+    {
+      "file": "032_invoice_2.json",
+      "category": "invoice",
+      "title": "Invoice API schema v2"
+    },
+    {
+      "file": "033_invoice_3.json",
+      "category": "invoice",
+      "title": "Invoice API schema v3"
+    },
+    {
+      "file": "034_invoice_4.json",
+      "category": "invoice",
+      "title": "Invoice API schema v4"
+    },
+    {
+      "file": "035_invoice_5.json",
+      "category": "invoice",
+      "title": "Invoice API schema v5"
+    },
+    {
+      "file": "036_invoice_6.json",
+      "category": "invoice",
+      "title": "Invoice API schema v6"
+    },
+    {
+      "file": "037_invoice_7.json",
+      "category": "invoice",
+      "title": "Invoice API schema v7"
+    },
+    {
+      "file": "038_invoice_8.json",
+      "category": "invoice",
+      "title": "Invoice API schema v8"
+    },
+    {
+      "file": "039_invoice_9.json",
+      "category": "invoice",
+      "title": "Invoice API schema v9"
+    },
+    {
+      "file": "040_invoice_10.json",
+      "category": "invoice",
+      "title": "Invoice API schema v10"
+    },
+    {
+      "file": "041_ticket_1.json",
+      "category": "ticket",
+      "title": "Ticket API schema v1"
+    },
+    {
+      "file": "042_ticket_2.json",
+      "category": "ticket",
+      "title": "Ticket API schema v2"
+    },
+    {
+      "file": "043_ticket_3.json",
+      "category": "ticket",
+      "title": "Ticket API schema v3"
+    },
+    {
+      "file": "044_ticket_4.json",
+      "category": "ticket",
+      "title": "Ticket API schema v4"
+    },
+    {
+      "file": "045_ticket_5.json",
+      "category": "ticket",
+      "title": "Ticket API schema v5"
+    },
+    {
+      "file": "046_ticket_6.json",
+      "category": "ticket",
+      "title": "Ticket API schema v6"
+    },
+    {
+      "file": "047_ticket_7.json",
+      "category": "ticket",
+      "title": "Ticket API schema v7"
+    },
+    {
+      "file": "048_ticket_8.json",
+      "category": "ticket",
+      "title": "Ticket API schema v8"
+    },
+    {
+      "file": "049_ticket_9.json",
+      "category": "ticket",
+      "title": "Ticket API schema v9"
+    },
+    {
+      "file": "050_ticket_10.json",
+      "category": "ticket",
+      "title": "Ticket API schema v10"
+    },
+    {
+      "file": "051_shipment_1.json",
+      "category": "shipment",
+      "title": "Shipment API schema v1"
+    },
+    {
+      "file": "052_shipment_2.json",
+      "category": "shipment",
+      "title": "Shipment API schema v2"
+    },
+    {
+      "file": "053_shipment_3.json",
+      "category": "shipment",
+      "title": "Shipment API schema v3"
+    },
+    {
+      "file": "054_shipment_4.json",
+      "category": "shipment",
+      "title": "Shipment API schema v4"
+    },
+    {
+      "file": "055_shipment_5.json",
+      "category": "shipment",
+      "title": "Shipment API schema v5"
+    },
+    {
+      "file": "056_shipment_6.json",
+      "category": "shipment",
+      "title": "Shipment API schema v6"
+    },
+    {
+      "file": "057_shipment_7.json",
+      "category": "shipment",
+      "title": "Shipment API schema v7"
+    },
+    {
+      "file": "058_shipment_8.json",
+      "category": "shipment",
+      "title": "Shipment API schema v8"
+    },
+    {
+      "file": "059_shipment_9.json",
+      "category": "shipment",
+      "title": "Shipment API schema v9"
+    },
+    {
+      "file": "060_shipment_10.json",
+      "category": "shipment",
+      "title": "Shipment API schema v10"
+    },
+    {
+      "file": "061_payment_1.json",
+      "category": "payment",
+      "title": "Payment API schema v1"
+    },
+    {
+      "file": "062_payment_2.json",
+      "category": "payment",
+      "title": "Payment API schema v2"
+    },
+    {
+      "file": "063_payment_3.json",
+      "category": "payment",
+      "title": "Payment API schema v3"
+    },
+    {
+      "file": "064_payment_4.json",
+      "category": "payment",
+      "title": "Payment API schema v4"
+    },
+    {
+      "file": "065_payment_5.json",
+      "category": "payment",
+      "title": "Payment API schema v5"
+    },
+    {
+      "file": "066_payment_6.json",
+      "category": "payment",
+      "title": "Payment API schema v6"
+    },
+    {
+      "file": "067_payment_7.json",
+      "category": "payment",
+      "title": "Payment API schema v7"
+    },
+    {
+      "file": "068_payment_8.json",
+      "category": "payment",
+      "title": "Payment API schema v8"
+    },
+    {
+      "file": "069_payment_9.json",
+      "category": "payment",
+      "title": "Payment API schema v9"
+    },
+    {
+      "file": "070_payment_10.json",
+      "category": "payment",
+      "title": "Payment API schema v10"
+    },
+    {
+      "file": "071_product_1.json",
+      "category": "product",
+      "title": "Product API schema v1"
+    },
+    {
+      "file": "072_product_2.json",
+      "category": "product",
+      "title": "Product API schema v2"
+    },
+    {
+      "file": "073_product_3.json",
+      "category": "product",
+      "title": "Product API schema v3"
+    },
+    {
+      "file": "074_product_4.json",
+      "category": "product",
+      "title": "Product API schema v4"
+    },
+    {
+      "file": "075_product_5.json",
+      "category": "product",
+      "title": "Product API schema v5"
+    },
+    {
+      "file": "076_product_6.json",
+      "category": "product",
+      "title": "Product API schema v6"
+    },
+    {
+      "file": "077_product_7.json",
+      "category": "product",
+      "title": "Product API schema v7"
+    },
+    {
+      "file": "078_product_8.json",
+      "category": "product",
+      "title": "Product API schema v8"
+    },
+    {
+      "file": "079_product_9.json",
+      "category": "product",
+      "title": "Product API schema v9"
+    },
+    {
+      "file": "080_product_10.json",
+      "category": "product",
+      "title": "Product API schema v10"
+    },
+    {
+      "file": "081_sensor_1.json",
+      "category": "sensor",
+      "title": "Sensor API schema v1"
+    },
+    {
+      "file": "082_sensor_2.json",
+      "category": "sensor",
+      "title": "Sensor API schema v2"
+    },
+    {
+      "file": "083_sensor_3.json",
+      "category": "sensor",
+      "title": "Sensor API schema v3"
+    },
+    {
+      "file": "084_sensor_4.json",
+      "category": "sensor",
+      "title": "Sensor API schema v4"
+    },
+    {
+      "file": "085_sensor_5.json",
+      "category": "sensor",
+      "title": "Sensor API schema v5"
+    },
+    {
+      "file": "086_sensor_6.json",
+      "category": "sensor",
+      "title": "Sensor API schema v6"
+    },
+    {
+      "file": "087_sensor_7.json",
+      "category": "sensor",
+      "title": "Sensor API schema v7"
+    },
+    {
+      "file": "088_sensor_8.json",
+      "category": "sensor",
+      "title": "Sensor API schema v8"
+    },
+    {
+      "file": "089_sensor_9.json",
+      "category": "sensor",
+      "title": "Sensor API schema v9"
+    },
+    {
+      "file": "090_sensor_10.json",
+      "category": "sensor",
+      "title": "Sensor API schema v10"
+    },
+    {
+      "file": "091_job_1.json",
+      "category": "job",
+      "title": "Job API schema v1"
+    },
+    {
+      "file": "092_job_2.json",
+      "category": "job",
+      "title": "Job API schema v2"
+    },
+    {
+      "file": "093_job_3.json",
+      "category": "job",
+      "title": "Job API schema v3"
+    },
+    {
+      "file": "094_job_4.json",
+      "category": "job",
+      "title": "Job API schema v4"
+    },
+    {
+      "file": "095_job_5.json",
+      "category": "job",
+      "title": "Job API schema v5"
+    },
+    {
+      "file": "096_job_6.json",
+      "category": "job",
+      "title": "Job API schema v6"
+    },
+    {
+      "file": "097_job_7.json",
+      "category": "job",
+      "title": "Job API schema v7"
+    },
+    {
+      "file": "098_job_8.json",
+      "category": "job",
+      "title": "Job API schema v8"
+    },
+    {
+      "file": "099_job_9.json",
+      "category": "job",
+      "title": "Job API schema v9"
+    },
+    {
+      "file": "100_job_10.json",
+      "category": "job",
+      "title": "Job API schema v10"
+    }
+  ]
+}

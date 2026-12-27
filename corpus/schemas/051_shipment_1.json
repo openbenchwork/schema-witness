@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "tracking_number": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$",
+      "minLength": 6
+    },
+    "carrier": {
+      "type": "string",
+      "enum": [
+        "ups",
+        "fedex",
+        "dhl",
+        "usps"
+      ]
+    },
+    "weight_kg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "destination": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2
+        },
+        "postal_code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 12
+        }
+      },
+      "required": [
+        "city",
+        "country"
+      ],
+      "additionalProperties": false
+    },
+    "delivered": {
+      "type": "boolean"
+    },
+    "shipped_at": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 40
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    }
+  },
+  "required": [
+    "tracking_number",
+    "carrier",
+    "weight_kg",
+    "destination",
+    "delivered",
+    "shipped_at",
+    "note"
+  ],
+  "additionalProperties": false,
+  "title": "Shipment API schema v1",
+  "$id": "urn:schema-witness:corpus:051_shipment_1.json"
+}

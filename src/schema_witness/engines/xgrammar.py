@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from importlib.metadata import PackageNotFoundError, version
-from typing import Any
+from typing import Any, Sequence
 
 from ..models import CandidateResult, classify_status, schema_sha256
 from ..validate import validate_json_text
@@ -34,21 +34,91 @@ class XGrammarEngine:
         self._tokenizer_info = xg.TokenizerInfo.from_huggingface(self._tokenizer)
         self._compiler = xg.GrammarCompiler(self._tokenizer_info, max_threads=max_threads)
         self._vocab_size = int(self._tokenizer_info.vocab_size)
+        self._compiled_cache: dict[str, Any] = {}
 
-    def check_text(self, schema: Any, text: str) -> CandidateResult:
-        try:
-            compiled = self._compiler.compile_json_schema(
-                schema,
-                any_whitespace=True,
-                strict_mode=True,
-            )
-        except Exception as exc:
-            raise EngineCompileError(f"xgrammar could not compile schema: {exc}") from exc
+    def unsupported_reasons(self, schema: Any) -> tuple[str, ...]:
+        """Known XGrammar approximations/ignored features, kept out of bug claims."""
+        reasons: list[str] = []
 
+        def walk(node: Any) -> None:
+            if not isinstance(node, dict):
+                return
+            if "pattern" in node and ("minLength" in node or "maxLength" in node):
+                reason = "pattern combined with minLength/maxLength is not supported by xgrammar (ignored)"
+                if reason not in reasons:
+                    reasons.append(reason)
+            if "multipleOf" in node:
+                reason = "multipleOf is not supported by xgrammar (ignored)"
+                if reason not in reasons:
+                    reasons.append(reason)
+            for key in ("properties", "$defs", "definitions", "patternProperties"):
+                value = node.get(key)
+                if isinstance(value, dict):
+                    for child in value.values():
+                        walk(child)
+            for key in ("items", "additionalProperties", "contains", "not"):
+                value = node.get(key)
+                if isinstance(value, dict):
+                    walk(value)
+            for key in ("prefixItems", "allOf", "anyOf", "oneOf"):
+                value = node.get(key)
+                if isinstance(value, list):
+                    for child in value:
+                        walk(child)
+
+        walk(schema)
+        return tuple(reasons)
+
+    def encode(self, text: str) -> tuple[int, ...]:
         try:
-            tokens = tuple(int(token) for token in self._tokenizer.encode(text, add_special_tokens=False))
+            return tuple(int(token) for token in self._tokenizer.encode(text, add_special_tokens=False))
         except Exception as exc:
             raise EngineCompileError(f"tokenizer failed on candidate: {exc}") from exc
+
+    def decode(self, token_ids: Sequence[int]) -> str:
+        try:
+            return str(self._tokenizer.decode(list(token_ids), skip_special_tokens=False))
+        except Exception as exc:
+            raise EngineCompileError(f"tokenizer failed to decode token ids: {exc}") from exc
+
+    def check_text(
+        self,
+        schema: Any,
+        text: str,
+        *,
+        validation_schema: Any | None = None,
+    ) -> CandidateResult:
+        tokens = self.encode(text)
+        return self.check_tokens(
+            schema,
+            tokens,
+            validation_schema=validation_schema,
+            candidate_text=text,
+        )
+
+    def check_tokens(
+        self,
+        schema: Any,
+        token_ids: Sequence[int],
+        *,
+        validation_schema: Any | None = None,
+        candidate_text: str | None = None,
+    ) -> CandidateResult:
+        schema_key = schema_sha256(schema)
+        compiled = self._compiled_cache.get(schema_key)
+        if compiled is None:
+            try:
+                compiled = self._compiler.compile_json_schema(
+                    schema,
+                    any_whitespace=True,
+                    strict_mode=True,
+                )
+            except Exception as exc:
+                raise EngineCompileError(f"xgrammar could not compile schema: {exc}") from exc
+            self._compiled_cache[schema_key] = compiled
+
+        tokens = tuple(int(token) for token in token_ids)
+        text = candidate_text if candidate_text is not None else self.decode(tokens)
 
         matcher = self._xg.GrammarMatcher(compiled)
         mask = self._xg.allocate_token_bitmask(1, self._vocab_size)
@@ -88,11 +158,17 @@ class XGrammarEngine:
                 failure_reason = "incomplete"
 
         engine_accepts = accepted_all and completed
-        validation = validate_json_text(schema, text)
-        status = classify_status(engine_accepts=engine_accepts, schema_valid=validation.schema_valid)
+        unsupported_reasons = self.unsupported_reasons(schema)
+        checked_schema = validation_schema if validation_schema is not None else schema
+        validation = validate_json_text(checked_schema, text)
+        status = classify_status(
+            engine_accepts=engine_accepts,
+            schema_valid=validation.schema_valid,
+            unsupported_reasons=unsupported_reasons,
+        )
 
         return CandidateResult(
-            schema_sha256=schema_sha256(schema),
+            schema_sha256=schema_sha256(checked_schema),
             engine=self.name,
             engine_version=self.version,
             tokenizer=self.tokenizer_id,
@@ -107,4 +183,5 @@ class XGrammarEngine:
             failure_reason=failure_reason,
             status=status,
             witness=status == "witness",
+            unsupported_reasons=unsupported_reasons,
         )
