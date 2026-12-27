@@ -52,6 +52,7 @@ class CandidateResult:
     status: str
     witness: bool
     unsupported_reasons: tuple[str, ...] = ()
+    validation_error: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

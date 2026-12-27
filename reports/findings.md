@@ -47,8 +47,9 @@ Script: `scripts/run_witness_search.py`; raw results:
    witness, and is recorded in `valid_rejected_examples`.
 3. **XGrammar ignores string length when `pattern` is present.** XGrammar emits:
    `Warning: pattern combined with minLength/maxLength is not supported; ignoring
-   minLength/maxLength`. It also warns that `multipleOf` is unsupported for numbers.
-   `schema-witness` classifies these as `unsupported`, not `witness`/bugs.
+   minLength/maxLength`. It also warns that `multipleOf` is unsupported for numbers and
+   falls back to `anyOf` semantics for non-provably-disjoint `oneOf`. `schema-witness`
+   classifies these as `unsupported`, not `witness`/bugs.
 4. **Coverage is generator-limited.** The generator produces deterministic valid and
    one-constraint near-miss candidates; a clean run means "not found by this generator on
    this corpus", not "the engine is correct." Prior projects use larger/fuzzed searches

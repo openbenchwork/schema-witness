@@ -6,7 +6,7 @@
     "corpus": "/home/moy/workspaces/projects/schema-witness/corpus/schemas",
     "schemas_tested": 100,
     "candidates_tested": 14520,
-    "duration_seconds": 5.23,
+    "duration_seconds": 5.22,
     "stats": {
       "unsupported": 6064,
       "pass": 180,
@@ -115,7 +115,7 @@
     "corpus": "/home/moy/workspaces/projects/schema-witness/corpus/schemas",
     "schemas_tested": 100,
     "candidates_tested": 14520,
-    "duration_seconds": 20.23,
+    "duration_seconds": 20.69,
     "stats": {
       "pass": 300,
       "valid_rejected": 100,

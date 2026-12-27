@@ -1,8 +1,9 @@
 # Active goal — schema-witness v0.1.0
 
 - **Goal ID:** `2026-12-27-v0.1.0`
-- **Status:** active
+- **Status:** done
 - **Created:** 2026-12-27 UTC
+- **Completed:** 2026-12-27 UTC (release candidate prepared; not published)
 - **Repo:** https://github.com/openbenchwork/schema-witness
 - **Owner:** autonomous OpenCode session
 - **Tracking ledger:** [`docs/goals/LOG.md`](docs/goals/LOG.md)

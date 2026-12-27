@@ -46,3 +46,19 @@ def test_generator_handles_arrays_and_nested_objects():
     labels = {candidate.label for candidate in generate_candidates(schema, max_candidates=200)}
     assert "mutate:items:below_min_items" in labels
     assert "mutate:meta:mutate:name:below_min_length" in labels
+
+
+def test_generator_covers_oneof_branches():
+    schema = {
+        "oneOf": [
+            {"type": "object", "properties": {"kind": {"const": "a"}, "a": {"type": "integer"}}, "required": ["kind", "a"], "additionalProperties": False},
+            {"type": "object", "properties": {"kind": {"const": "b"}, "b": {"type": "string"}}, "required": ["kind", "b"], "additionalProperties": False},
+        ]
+    }
+    candidates = generate_candidates(schema, max_candidates=200)
+    labels = {candidate.label for candidate in candidates}
+    # Branch 0 is the base "valid" candidate; branch 1 is emitted separately.
+    assert "oneOf_branch:1" in labels
+    texts = {candidate.text for candidate in candidates}
+    assert '{"kind":"a","a":0}' in texts
+    assert '{"kind":"b","b":"a"}' in texts

@@ -156,4 +156,5 @@ class LLGuidanceEngine:
             failure_reason=failure_reason,
             status=status,
             witness=status == "witness",
+            validation_error=validation.error,
         )

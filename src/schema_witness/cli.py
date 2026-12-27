@@ -16,6 +16,7 @@ from .engines import (
 from .generator import generate_candidates
 from .minimizer import minimize_witness
 from .models import CandidateResult
+from .reproducer import build_reproducer
 
 ENGINE_NAMES = ("xgrammar", "llguidance")
 
@@ -54,6 +55,18 @@ def _build_parser() -> argparse.ArgumentParser:
         help="maximum generated candidates to test (default: 300)",
     )
     find.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    find.add_argument(
+        "--repro-out",
+        type=Path,
+        help="write the minimized witness as a replayable JSON reproducer",
+    )
+
+    replay = subparsers.add_parser(
+        "replay",
+        help="replay a saved witness/reproducer JSON file",
+    )
+    replay.add_argument("witness", type=Path, help="path to a reproducer JSON file")
+    replay.add_argument("--json", action="store_true", help="emit machine-readable JSON")
 
     seeded = subparsers.add_parser(
         "seeded",
@@ -219,6 +232,8 @@ def _cmd_find(args: argparse.Namespace) -> int:
             return checked if checked.witness else None
 
         minimized = minimize_witness(result.token_ids, predicate)
+        witness_result = minimized.result if minimized else result
+        reproducer = build_reproducer(schema, witness_result)
         payload = {
             "found": True,
             "searched_candidates": index,
@@ -227,7 +242,12 @@ def _cmd_find(args: argparse.Namespace) -> int:
             "minimized": minimized.result.to_dict() if minimized else None,
             "minimized_token_ids": list(minimized.token_ids) if minimized else None,
             "original_token_count": len(result.token_ids),
+            "schema": schema,
+            "reproducer": reproducer,
         }
+        if args.repro_out is not None:
+            args.repro_out.parent.mkdir(parents=True, exist_ok=True)
+            args.repro_out.write_text(json.dumps(reproducer, indent=2, ensure_ascii=False) + "\n")
         if args.json:
             print(json.dumps(payload, indent=2, ensure_ascii=False))
         else:
@@ -254,6 +274,41 @@ def _cmd_find(args: argparse.Namespace) -> int:
     else:
         print(f"no witness found in {len(candidates)} candidates")
     return 1
+
+
+def _cmd_replay(args: argparse.Namespace) -> int:
+    try:
+        data = json.loads(args.witness.read_text(encoding="utf-8"))
+        rep = data.get("reproducer", data)
+        schema = rep["schema"]
+        engine_name = rep["engine"]
+        tokenizer = rep.get("tokenizer", "gpt2")
+        token_ids = [int(token) for token in rep["token_ids"]]
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        print(f"error: invalid reproducer {args.witness}: {exc}", file=sys.stderr)
+        return 2
+
+    try:
+        if engine_name == "xgrammar":
+            engine = XGrammarEngine(tokenizer_id=tokenizer, max_threads=1)
+        elif engine_name == "llguidance":
+            engine = LLGuidanceEngine(tokenizer_id=tokenizer)
+        else:
+            print(f"error: unsupported engine in reproducer: {engine_name}", file=sys.stderr)
+            return 2
+        result = engine.check_tokens(schema, token_ids)
+    except EngineUnavailableError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except EngineCompileError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))
+    else:
+        print(_format_result(0, result))
+    return 0 if result.witness else 1
 
 
 def _cmd_seeded(args: argparse.Namespace) -> int:
@@ -289,6 +344,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_check(args)
     if args.command == "find":
         return _cmd_find(args)
+    if args.command == "replay":
+        return _cmd_replay(args)
     if args.command == "seeded":
         return _cmd_seeded(args)
     parser.error(f"unknown command: {args.command}")

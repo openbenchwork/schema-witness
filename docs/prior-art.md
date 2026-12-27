@@ -97,6 +97,9 @@ These are useful as tests/contributions, but they do **not** justify claiming
   our corpus includes such schemas and the tool now classifies them `unsupported`
   instead of witnesses.
 - XGrammar warns/ignores `multipleOf` for numbers; this is classified unsupported.
+- XGrammar warns when `oneOf` branches are not provably disjoint and falls back to
+  `anyOf` semantics; `schema-witness` classifies non-provably-disjoint `oneOf` as
+  unsupported rather than a witness.
 - Both engines reject a JSON document with a trailing newline/whitespace after
   completion (`valid_rejected` in our runs); this is a shared strictness behavior and
   should be reported as a limitation/observation, not silently treated as a witness.

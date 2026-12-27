@@ -84,3 +84,11 @@ def test_pattern_with_length_is_classified_unsupported(engine):
     assert result.status == "unsupported"
     assert result.witness is False
     assert result.unsupported_reasons
+
+
+def test_overlapping_oneof_is_classified_unsupported(engine):
+    schema = {"oneOf": [{"type": "integer"}, {"type": "number"}]}
+    result = engine.check_text(schema, "0")
+    assert result.status == "unsupported"
+    assert result.witness is False
+    assert result.unsupported_reasons

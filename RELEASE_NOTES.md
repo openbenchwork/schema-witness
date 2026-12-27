@@ -21,7 +21,7 @@ PyPI upload, or upstream issue/PR has been created.
 ## Verification
 
 - `uv run ruff check .` — pass
-- `uv run pytest -q` — **23 passed**
+- `uv run pytest -q` — **26 passed**
 - GitHub Actions: core job + CPU engine job (XGrammar + llguidance, network-marked tests)
 - Seeded benchmark: XGrammar 20/20, llguidance 20/20
 - Corpus witness search: 100 schemas × 14,520 candidates per engine; **0 accepted-invalid

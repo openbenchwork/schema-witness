@@ -1,11 +1,88 @@
 from __future__ import annotations
 
+import json
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any, Sequence
 
 from ..models import CandidateResult, classify_status, schema_sha256
 from ..validate import validate_json_text
 from .base import EngineCompileError, EngineUnavailableError
+
+
+def _resolve_schema(schema: Any, root: Any) -> Any:
+    if not isinstance(schema, dict):
+        return schema
+    ref = schema.get("$ref")
+    if isinstance(ref, str) and ref.startswith("#/"):
+        node = root
+        try:
+            for part in ref[2:].split("/"):
+                node = node[part.replace("~1", "/").replace("~0", "~")]
+            return _resolve_schema(node, root)
+        except (KeyError, TypeError):
+            return schema
+    return schema
+
+
+def _value_set(schema: dict[str, Any]) -> set[str] | None:
+    if "const" in schema:
+        return {json.dumps(schema["const"], sort_keys=True)}
+    if isinstance(schema.get("enum"), list):
+        return {json.dumps(item, sort_keys=True) for item in schema["enum"]}
+    return None
+
+
+def _type_set(schema: dict[str, Any]) -> set[str] | None:
+    value = schema.get("type")
+    if isinstance(value, str):
+        return {value}
+    if isinstance(value, list) and all(isinstance(item, str) for item in value):
+        return set(value)
+    return None
+
+
+def _branches_disjoint(a: Any, b: Any, root: Any) -> bool:
+    a = _resolve_schema(a, root)
+    b = _resolve_schema(b, root)
+    if not isinstance(a, dict) or not isinstance(b, dict):
+        return False
+    a_values = _value_set(a)
+    b_values = _value_set(b)
+    if a_values is not None and b_values is not None and a_values.isdisjoint(b_values):
+        return True
+    a_types = _type_set(a)
+    b_types = _type_set(b)
+    if a_types is not None and b_types is not None and a_types.isdisjoint(b_types):
+        if ("number" in a_types and "integer" in b_types) or (
+            "integer" in a_types and "number" in b_types
+        ):
+            return False
+        return True
+    a_props = a.get("properties")
+    b_props = b.get("properties")
+    if isinstance(a_props, dict) and isinstance(b_props, dict):
+        a_req = set(a.get("required", [])) if isinstance(a.get("required"), list) else set()
+        b_req = set(b.get("required", [])) if isinstance(b.get("required"), list) else set()
+        for name in set(a_props) & set(b_props):
+            if name not in a_req or name not in b_req:
+                continue
+            av = _resolve_schema(a_props[name], root)
+            bv = _resolve_schema(b_props[name], root)
+            if not isinstance(av, dict) or not isinstance(bv, dict):
+                continue
+            a_values = _value_set(av)
+            b_values = _value_set(bv)
+            if a_values is not None and b_values is not None and a_values.isdisjoint(b_values):
+                return True
+    return False
+
+
+def _oneof_provably_disjoint(branches: list[Any], root: Any) -> bool:
+    for i, first in enumerate(branches):
+        for second in branches[i + 1 :]:
+            if not _branches_disjoint(first, second, root):
+                return False
+    return True
 
 
 class XGrammarEngine:
@@ -49,6 +126,11 @@ class XGrammarEngine:
                     reasons.append(reason)
             if "multipleOf" in node:
                 reason = "multipleOf is not supported by xgrammar (ignored)"
+                if reason not in reasons:
+                    reasons.append(reason)
+            one_of = node.get("oneOf")
+            if isinstance(one_of, list) and len(one_of) > 1 and not _oneof_provably_disjoint(one_of, schema):
+                reason = "oneOf branches are not provably disjoint; xgrammar may fall back to anyOf semantics"
                 if reason not in reasons:
                     reasons.append(reason)
             for key in ("properties", "$defs", "definitions", "patternProperties"):
@@ -184,4 +266,5 @@ class XGrammarEngine:
             status=status,
             witness=status == "witness",
             unsupported_reasons=unsupported_reasons,
+            validation_error=validation.error,
         )
