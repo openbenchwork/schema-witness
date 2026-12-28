@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
 jobs:
@@ -14,6 +15,7 @@ jobs:
       - run: uv sync --extra dev
       - run: uv run ruff check .
       - run: uv run pytest -q -m "not network"
+      - run: uv run python experiments/check_gate.py --check
 
   engines:
     runs-on: ubuntu-latest

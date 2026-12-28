@@ -6,8 +6,10 @@
 acceptance and independent JSON Schema validation, generates deterministic valid/near-miss
 candidates, and minimizes failures into replayable token witnesses.
 
-> **Status: v0.1.0 release candidate (not published).** See [`RELEASE_NOTES.md`](RELEASE_NOTES.md),
-> [`STATUS.md`](STATUS.md), and [`GOAL.md`](GOAL.md). Apache-2.0.
+> **Status: v0.1.0 (released 2026-12-28, GitHub tag/release only; not on PyPI).**
+> Automated gate passed — see [`GATE.md`](GATE.md) and [`reports/gate.json`](reports/gate.json).
+> See [`RELEASE_NOTES.md`](RELEASE_NOTES.md), [`STATUS.md`](STATUS.md), and
+> [`GOAL.md`](GOAL.md). Apache-2.0.
 >
 > **Prior art:** this category is not novel. [`alk0x1/maskcheck`](https://github.com/alk0x1/maskcheck)
 > and [`Flotrpy/sieve-df`](https://github.com/Flotrpy/sieve-df) cover much of the same
@@ -28,8 +30,12 @@ candidates, and minimizes failures into replayable token witnesses.
 - **Public corpus:** 100 deterministic API-shaped schemas in [`corpus/`](corpus/).
 - **Witness search:** [`scripts/run_witness_search.py`](scripts/run_witness_search.py)
   runs the corpus through real engines and records findings.
-- **Reports:** [`reports/findings.md`](reports/findings.md) and
-  [`reports/witness_search.json`](reports/witness_search.json).
+- **Reports:** [`reports/findings.md`](reports/findings.md),
+  [`reports/witness_search.json`](reports/witness_search.json), and
+  [`reports/gate.json`](reports/gate.json).
+- **Local release gate:** [`GATE.md`](GATE.md) and `experiments/check_gate.py` recompute
+  seeded, corpus, witness-search, and report-integrity criteria from checked-in rows
+  (currently `gate_passed: true`; 0 accepted-invalid witnesses).
 
 ## Install and try
 
@@ -79,6 +85,7 @@ correctness; one replayable witness disproves an enforcement claim.
 uv sync --extra dev
 uv run ruff check .
 uv run pytest -q
+uv run python experiments/check_gate.py --check
 
 # Full engine tests + seeded benchmark (downloads gpt2 tokenizer):
 uv sync --extra dev --extra xgrammar --extra llguidance
@@ -86,7 +93,8 @@ uv run pytest -q
 ```
 
 See [`docs/design.md`](docs/design.md), [`docs/prior-art.md`](docs/prior-art.md),
-[`docs/week0-spike.md`](docs/week0-spike.md), and [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
+[`docs/week0-spike.md`](docs/week0-spike.md), [`GATE.md`](GATE.md),
+[`CHANGELOG.md`](CHANGELOG.md), and [`RELEASE_NOTES.md`](RELEASE_NOTES.md).
 
 ## License
 

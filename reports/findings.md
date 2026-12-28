@@ -1,6 +1,8 @@
-# Findings — v0.1.0 release candidate (2026-12-27)
+# Findings — v0.1.0 (evidence 2026-12-27; released 2026-12-28)
 
-This is the final evidence report for goal `2026-12-27-v0.1.0`.
+This is the evidence report for goal `2026-12-27-v0.1.0`. The automated release gate
+([`../GATE.md`](../GATE.md), [`../reports/gate.json`](gate.json)) recomputes these rows and
+passes (`gate_passed: true`).
 
 **Bottom line:** the seeded harness passes 20/20 on both engines; the public-corpus
 witness search found **0 accepted-invalid witnesses** on XGrammar 0.2.9 and
@@ -71,7 +73,7 @@ A search on 2026-12-27 found direct, significant overlap (details and links in
 Therefore:
 
 - **Do not claim novelty** for the idea, method, or tool category.
-- This release candidate is useful as an independent Python reference/corpus and seeded
+- This v0.1.0 release is useful as an independent Python reference/corpus and seeded
   test harness only.
 - Before any public announcement, a human should decide whether to contribute the seeded
   harness/corpus to `maskcheck` or `sieve-df` instead of presenting a competing tool.

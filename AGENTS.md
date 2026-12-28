@@ -45,6 +45,9 @@ Public open-source project under the `openbenchwork` GitHub org. License: Apache
 - `tests/` — unit tests; XGrammar tests are skipped if the optional dep is absent.
 - `docs/` — design, prior art, spike results.
 - `examples/` — tiny schema and candidate examples.
+- `GATE.md` / `experiments/check_gate.py` — automated local release gate; writes
+  `reports/gate.json` and supports `--check` freshness verification.
+- `reports/` — checked-in evidence reports; keep them path-free and deterministic.
 
 ## Commands
 
@@ -52,6 +55,8 @@ Public open-source project under the `openbenchwork` GitHub org. License: Apache
 uv sync --extra dev
 uv run ruff check .
 uv run pytest -q
+uv run python experiments/check_gate.py           # recompute reports/gate.json
+uv run python experiments/check_gate.py --check   # CI freshness + pass check
 
 uv sync --extra dev --extra xgrammar
 uv run schema-witness check examples/quantity.schema.json --candidate '{"quantity": 1}'
@@ -64,5 +69,8 @@ uv run schema-witness check examples/quantity.schema.json --candidate '{"quantit
   `network` and let offline environments skip.
 - Do not auto-generate an upstream issue from a finding. A finding is only a candidate witness
   until independently reproduced.
+- Do not weaken thresholds or kill criteria in `GATE.md` / `experiments/check_gate.py` to
+  pass the gate; recompute evidence from rows, keep `reports/gate.json` fresh, and rerun the
+  gate whenever evidence changes.
 - Small, reviewable commits with clear messages. Keep the project usable on a 14 GB CPU-only
   machine.

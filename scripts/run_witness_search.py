@@ -18,6 +18,15 @@ DEFAULT_CORPUS = ROOT / "corpus" / "schemas"
 DEFAULT_OUT = ROOT / "reports" / "witness_search.json"
 
 
+def _corpus_path_label(corpus_dir: Path) -> str:
+    """Return a repo-relative, machine-independent corpus path for reports."""
+    resolved = corpus_dir.resolve()
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return f"external/{corpus_dir.name}"
+
+
 def _engine(name: str, tokenizer: str):
     if name == "xgrammar":
         return XGrammarEngine(tokenizer_id=tokenizer, max_threads=1)
@@ -101,7 +110,7 @@ def run_search(
         "engine": engine.name,
         "engine_version": engine.version,
         "tokenizer": tokenizer,
-        "corpus": str(corpus_dir),
+        "corpus": _corpus_path_label(corpus_dir),
         "schemas_tested": schemas_tested,
         "candidates_tested": candidates_tested,
         "duration_seconds": round(time.monotonic() - started, 2),

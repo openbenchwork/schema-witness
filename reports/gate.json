@@ -1,0 +1,208 @@
+{
+  "criteria": [
+    {
+      "description": "Seeded defects detected >= 19/20 on xgrammar",
+      "id": "seeded_xgrammar",
+      "issues": [],
+      "observed": {
+        "detected_rows": 20,
+        "engine": "xgrammar",
+        "error_rows": 0,
+        "report_detected": 20,
+        "report_passed": true,
+        "report_threshold": 19,
+        "report_total": 20,
+        "rows_missing_artifacts": 0,
+        "total_rows": 20,
+        "unique_ids": 20
+      },
+      "passed": true,
+      "threshold": "detected >= 19 of 20 rows; row/report consistency"
+    },
+    {
+      "description": "Seeded defects detected >= 19/20 on llguidance",
+      "id": "seeded_llguidance",
+      "issues": [],
+      "observed": {
+        "detected_rows": 20,
+        "engine": "llguidance",
+        "error_rows": 0,
+        "report_detected": 20,
+        "report_passed": true,
+        "report_threshold": 19,
+        "report_total": 20,
+        "rows_missing_artifacts": 0,
+        "total_rows": 20,
+        "unique_ids": 20
+      },
+      "passed": true,
+      "threshold": "detected >= 19 of 20 rows; row/report consistency"
+    },
+    {
+      "description": "Public regression corpus >= 100 schemas; manifest agrees",
+      "id": "corpus",
+      "issues": [],
+      "observed": {
+        "extra_files": [],
+        "invalid_schema_files": [],
+        "manifest_count": 100,
+        "manifest_entries": 100,
+        "manifest_matches_files": true,
+        "missing_files": [],
+        "schema_files": 100
+      },
+      "passed": true,
+      "threshold": "schema files >= 100; manifest count/entries/files match"
+    },
+    {
+      "description": "Real witness search on xgrammar: >= 100 schemas, 0 accepted-invalid witnesses, honest status separation",
+      "id": "witness_search_xgrammar",
+      "issues": [],
+      "observed": {
+        "accepted_invalid_witnesses": 0,
+        "candidates_tested": 14520,
+        "compile_errors": 0,
+        "corpus": "corpus/schemas",
+        "corpus_schemas": 100,
+        "engine": "xgrammar",
+        "engine_version": "0.2.9",
+        "replay_missing": 0,
+        "schemas_tested": 100,
+        "stats": {
+          "invalid_rejected": 8216,
+          "pass": 180,
+          "unsupported": 6064,
+          "valid_rejected": 60
+        },
+        "tokenizer": "gpt2",
+        "valid_rejected_examples": 10,
+        "witness_status_count": 0,
+        "witnesses_claimed": 0
+      },
+      "passed": true,
+      "threshold": "schemas_tested >= 100 and == corpus schemas; accepted_invalid_witnesses <= 0; stat sums/fields consistent"
+    },
+    {
+      "description": "Real witness search on llguidance: >= 100 schemas, 0 accepted-invalid witnesses, honest status separation",
+      "id": "witness_search_llguidance",
+      "issues": [],
+      "observed": {
+        "accepted_invalid_witnesses": 0,
+        "candidates_tested": 14520,
+        "compile_errors": 0,
+        "corpus": "corpus/schemas",
+        "corpus_schemas": 100,
+        "engine": "llguidance",
+        "engine_version": "1.11.0",
+        "replay_missing": 0,
+        "schemas_tested": 100,
+        "stats": {
+          "invalid_rejected": 14120,
+          "pass": 300,
+          "valid_rejected": 100
+        },
+        "tokenizer": "gpt2",
+        "valid_rejected_examples": 10,
+        "witness_status_count": 0,
+        "witnesses_claimed": 0
+      },
+      "passed": true,
+      "threshold": "schemas_tested >= 100 and == corpus schemas; accepted_invalid_witnesses <= 0; stat sums/fields consistent"
+    },
+    {
+      "description": "Required evidence present, parseable, and reports are path-free",
+      "id": "evidence_integrity",
+      "issues": [],
+      "observed": {
+        "absolute_path_hits": [],
+        "missing_or_invalid": [],
+        "required_presence": {
+          "corpus": true,
+          "corpus/manifest.json": true,
+          "reports/findings.md": true,
+          "reports/seeded_llguidance.json": true,
+          "reports/seeded_xgrammar.json": true,
+          "reports/witness_search.json": true
+        }
+      },
+      "passed": true,
+      "threshold": "no missing/corrupt evidence; no machine-specific absolute paths in reports"
+    }
+  ],
+  "evidence_hashes": {
+    "corpus/manifest.json": "dedf6c03c7da698306cf98d2095f1d0fda0ffe1a6f1acb3b1685670b70d71cbf",
+    "corpus/schemas": "9f2a8c088fdf0a01cff8d18d71cd724166ca692333b22d6cd7db5db75e4c1ad4",
+    "reports/findings.md": "b3d788f41966c8badcd3bb66ea3b542432cd37e1a2db92bf81b30935fe0eac72",
+    "reports/seeded_llguidance.json": "fee7e3b52d1e362d3e9a0a3ce0bc8f94bd8e8faa2052df2ccf65f832e3fdd8f5",
+    "reports/seeded_xgrammar.json": "fee7e3b52d1e362d3e9a0a3ce0bc8f94bd8e8faa2052df2ccf65f832e3fdd8f5",
+    "reports/witness_search.json": "4c298919be5e42d6d3d6aa8590204f0b265bc0a785d4191cb44797bb70969e2e"
+  },
+  "flags": {
+    "accepted_invalid_witnesses_claimed": 0,
+    "negative_result_is_not_correctness_proof": true,
+    "pass_results_by_engine": {
+      "llguidance": 300,
+      "xgrammar": 180
+    },
+    "prior_art_overlap_documented": true,
+    "seeded_defects_are_synthetic_not_engine_bugs": true,
+    "unsupported_results_by_engine": {
+      "llguidance": 0,
+      "xgrammar": 6064
+    }
+  },
+  "gate": "schema-witness-v0.1.0",
+  "gate_passed": true,
+  "kills": [
+    {
+      "description": "Any engine detects < 19/20 seeded defects or seeded rows are missing/inconsistent",
+      "detail": [],
+      "id": "seeded_engine_below_threshold",
+      "triggered": false
+    },
+    {
+      "description": "Corpus has < 100 schemas or manifest disagrees with files",
+      "detail": [],
+      "id": "corpus_below_threshold_or_manifest_mismatch",
+      "triggered": false
+    },
+    {
+      "description": "Witness search covers < 100 schemas, disagrees with corpus count, or has missing/corrupt results",
+      "detail": [],
+      "id": "witness_coverage_shortfall",
+      "triggered": false
+    },
+    {
+      "description": "A claimed witness lacks replayable schema/token/validation fields",
+      "detail": [],
+      "id": "unreplayable_witness_claim",
+      "triggered": false
+    },
+    {
+      "description": "More than 0 accepted-invalid witnesses claimed",
+      "detail": [],
+      "id": "accepted_invalid_witness_present",
+      "triggered": false
+    },
+    {
+      "description": "Reports contain machine-specific absolute paths",
+      "detail": [],
+      "id": "machine_absolute_path_in_reports",
+      "triggered": false
+    },
+    {
+      "description": "Required evidence file is missing, unreadable, or invalid JSON",
+      "detail": [],
+      "id": "required_evidence_missing_or_corrupt",
+      "triggered": false
+    }
+  ],
+  "schema_version": 1,
+  "thresholds": {
+    "accepted_invalid_witnesses_max": 0,
+    "corpus_min_schemas": 100,
+    "seeded_detected_min": 19,
+    "seeded_total": 20,
+    "witness_search_min_schemas": 100
+  }
+}
